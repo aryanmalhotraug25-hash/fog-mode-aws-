@@ -1,0 +1,6 @@
+backend/node_modules/
+backend/.aws-sam/
+.aws-sam/
+.env
+.env.*
+!.env.example

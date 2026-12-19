@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f5">
+  <meta name="description" content="Fog Mode is a railway connection-risk simulator powered by transparent synthetic scenarios.">
+  <title>Fog Mode — Connection simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="sim-ribbon"><span class="pulse-dot"></span> SIMULATION MODE <i>·</i> Synthetic data only — not live railway status</div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Fog Mode home"><span class="brand-icon">F</span><span class="brand-word">Fog Mode<span class="brand-caption">Journey intelligence</span></span></a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="#journey">Journey</a><a href="#scenario">Scenarios</a><a href="#architecture">AWS architecture</a></nav>
+    <button class="quiet-button" id="resetTop" type="button">Clear inputs <span aria-hidden="true">↺</span></button>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="hero-kicker"><span class="mini-line"></span> A resilient-journey sandbox</div>
+        <h1 id="hero-title">Make the connection.<br><em>Even when plans change.</em></h1>
+        <p>Explore how a changing first-train delay reshapes your transfer window—then see what to do next.</p>
+        <a class="hero-link" href="#journey">Build a journey <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-photo-credit">Vande Bharat Express at Thane · <a href="https://commons.wikimedia.org/wiki/File:Solapur_Vande_Bharat_Express_at_Thane_railway_station.jpg" target="_blank" rel="noopener noreferrer">Pavan Kumar / Harshul12345</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></div>
+      <div class="hero-index"><span>01</span><span class="hero-index-line"></span><span>04</span></div>
+    </section>
+
+    <section class="intro-row" id="journey">
+      <div><p class="overline">THE CONNECTION DESK</p><h2>One journey. <em>Several outcomes.</em></h2></div>
+      <p class="intro-copy">Enter your own route, service times, and transfer assumptions. Each run generates a different synthetic update stream—no live railway data is used.</p>
+    </section>
+
+    <section class="journey-layout" aria-label="Connection simulator">
+      <div class="planner-panel">
+        <div class="panel-topline"><span class="panel-step">01 / PLAN</span><span class="editable-note">YOUR JOURNEY INPUTS</span></div>
+        <div class="route-inputs">
+          <label class="input-group"><span>FROM</span><select id="origin" required aria-label="Origin station"><option value="" selected disabled>Select station</option><option value="New Delhi (NDLS)">New Delhi (NDLS)</option><option value="Mumbai CSMT (CSMT)">Mumbai CSMT (CSMT)</option><option value="Mumbai Central (MMCT)">Mumbai Central (MMCT)</option><option value="Howrah Jn (HWH)">Howrah Jn (HWH)</option><option value="Sealdah (SDAH)">Sealdah (SDAH)</option><option value="Chennai Central (MAS)">Chennai Central (MAS)</option><option value="Bengaluru City (SBC)">Bengaluru City (SBC)</option><option value="KSR Bengaluru (SBC)">KSR Bengaluru (SBC)</option><option value="Hyderabad Deccan (HYB)">Hyderabad Deccan (HYB)</option><option value="Secunderabad Jn (SC)">Secunderabad Jn (SC)</option><option value="Pune Jn (PUNE)">Pune Jn (PUNE)</option><option value="Ahmedabad Jn (ADI)">Ahmedabad Jn (ADI)</option><option value="Jaipur (JP)">Jaipur (JP)</option><option value="Lucknow Charbagh (LKO)">Lucknow Charbagh (LKO)</option><option value="Varanasi Jn (BSB)">Varanasi Jn (BSB)</option><option value="Prayagraj Jn (PRYJ)">Prayagraj Jn (PRYJ)</option><option value="Kanpur Central (CNB)">Kanpur Central (CNB)</option><option value="Bhopal Jn (BPL)">Bhopal Jn (BPL)</option><option value="Nagpur (NGP)">Nagpur (NGP)</option><option value="Patna Jn (PNBE)">Patna Jn (PNBE)</option><option value="Guwahati (GHY)">Guwahati (GHY)</option><option value="Bhubaneswar (BBS)">Bhubaneswar (BBS)</option><option value="Thiruvananthapuram Central (TVC)">Thiruvananthapuram Central (TVC)</option><option value="Kochuveli (KCVL)">Kochuveli (KCVL)</option><option value="Amritsar Jn (ASR)">Amritsar Jn (ASR)</option><option value="Chandigarh (CDG)">Chandigarh (CDG)</option><option value="Dehradun (DDN)">Dehradun (DDN)</option><option value="Ranchi (RNC)">Ranchi (RNC)</option><option value="Raipur Jn (R)">Raipur Jn (R)</option><option value="Visakhapatnam (VSKP)">Visakhapatnam (VSKP)</option></select></label>
+          <span class="route-chevron" aria-hidden="true">›</span>
+          <label class="input-group"><span>CHANGE AT</span><select id="interchange" required aria-label="Change At station"><option value="" selected disabled>Select station</option><option value="New Delhi (NDLS)">New Delhi (NDLS)</option><option value="Mumbai CSMT (CSMT)">Mumbai CSMT (CSMT)</option><option value="Mumbai Central (MMCT)">Mumbai Central (MMCT)</option><option value="Howrah Jn (HWH)">Howrah Jn (HWH)</option><option value="Sealdah (SDAH)">Sealdah (SDAH)</option><option value="Chennai Central (MAS)">Chennai Central (MAS)</option><option value="Bengaluru City (SBC)">Bengaluru City (SBC)</option><option value="KSR Bengaluru (SBC)">KSR Bengaluru (SBC)</option><option value="Hyderabad Deccan (HYB)">Hyderabad Deccan (HYB)</option><option value="Secunderabad Jn (SC)">Secunderabad Jn (SC)</option><option value="Pune Jn (PUNE)">Pune Jn (PUNE)</option><option value="Ahmedabad Jn (ADI)">Ahmedabad Jn (ADI)</option><option value="Jaipur (JP)">Jaipur (JP)</option><option value="Lucknow Charbagh (LKO)">Lucknow Charbagh (LKO)</option><option value="Varanasi Jn (BSB)">Varanasi Jn (BSB)</option><option value="Prayagraj Jn (PRYJ)">Prayagraj Jn (PRYJ)</option><option value="Kanpur Central (CNB)">Kanpur Central (CNB)</option><option value="Bhopal Jn (BPL)">Bhopal Jn (BPL)</option><option value="Nagpur (NGP)">Nagpur (NGP)</option><option value="Patna Jn (PNBE)">Patna Jn (PNBE)</option><option value="Guwahati (GHY)">Guwahati (GHY)</option><option value="Bhubaneswar (BBS)">Bhubaneswar (BBS)</option><option value="Thiruvananthapuram Central (TVC)">Thiruvananthapuram Central (TVC)</option><option value="Kochuveli (KCVL)">Kochuveli (KCVL)</option><option value="Amritsar Jn (ASR)">Amritsar Jn (ASR)</option><option value="Chandigarh (CDG)">Chandigarh (CDG)</option><option value="Dehradun (DDN)">Dehradun (DDN)</option><option value="Ranchi (RNC)">Ranchi (RNC)</option><option value="Raipur Jn (R)">Raipur Jn (R)</option><option value="Visakhapatnam (VSKP)">Visakhapatnam (VSKP)</option></select></label>
+          <span class="route-chevron" aria-hidden="true">›</span>
+          <label class="input-group"><span>TO</span><select id="destination" required aria-label="To station"><option value="" selected disabled>Select station</option><option value="New Delhi (NDLS)">New Delhi (NDLS)</option><option value="Mumbai CSMT (CSMT)">Mumbai CSMT (CSMT)</option><option value="Mumbai Central (MMCT)">Mumbai Central (MMCT)</option><option value="Howrah Jn (HWH)">Howrah Jn (HWH)</option><option value="Sealdah (SDAH)">Sealdah (SDAH)</option><option value="Chennai Central (MAS)">Chennai Central (MAS)</option><option value="Bengaluru City (SBC)">Bengaluru City (SBC)</option><option value="KSR Bengaluru (SBC)">KSR Bengaluru (SBC)</option><option value="Hyderabad Deccan (HYB)">Hyderabad Deccan (HYB)</option><option value="Secunderabad Jn (SC)">Secunderabad Jn (SC)</option><option value="Pune Jn (PUNE)">Pune Jn (PUNE)</option><option value="Ahmedabad Jn (ADI)">Ahmedabad Jn (ADI)</option><option value="Jaipur (JP)">Jaipur (JP)</option><option value="Lucknow Charbagh (LKO)">Lucknow Charbagh (LKO)</option><option value="Varanasi Jn (BSB)">Varanasi Jn (BSB)</option><option value="Prayagraj Jn (PRYJ)">Prayagraj Jn (PRYJ)</option><option value="Kanpur Central (CNB)">Kanpur Central (CNB)</option><option value="Bhopal Jn (BPL)">Bhopal Jn (BPL)</option><option value="Nagpur (NGP)">Nagpur (NGP)</option><option value="Patna Jn (PNBE)">Patna Jn (PNBE)</option><option value="Guwahati (GHY)">Guwahati (GHY)</option><option value="Bhubaneswar (BBS)">Bhubaneswar (BBS)</option><option value="Thiruvananthapuram Central (TVC)">Thiruvananthapuram Central (TVC)</option><option value="Kochuveli (KCVL)">Kochuveli (KCVL)</option><option value="Amritsar Jn (ASR)">Amritsar Jn (ASR)</option><option value="Chandigarh (CDG)">Chandigarh (CDG)</option><option value="Dehradun (DDN)">Dehradun (DDN)</option><option value="Ranchi (RNC)">Ranchi (RNC)</option><option value="Raipur Jn (R)">Raipur Jn (R)</option><option value="Visakhapatnam (VSKP)">Visakhapatnam (VSKP)</option></select></label>
+        </div>
+        <div class="legs">
+          <div class="leg-row"><div class="leg-num">01</div><div class="leg-desc"><b>First service</b><small>Scheduled arrival at interchange</small></div><label class="compact-field"><span>DEMO ID</span><input id="firstTrain" placeholder="Optional ID" maxlength="16"></label><label class="compact-field time-field"><span>ARRIVAL</span><input id="arrivalTime" type="time" required></label></div>
+          <div class="leg-row"><div class="leg-num muted-num">02</div><div class="leg-desc"><b>Connecting service</b><small>Scheduled departure · transfer required</small></div><label class="compact-field"><span>DEMO ID</span><input id="secondTrain" placeholder="Optional ID" maxlength="16"></label><label class="compact-field time-field"><span>DEPARTURE</span><input id="departureTime" type="time" required></label></div>
+        </div>
+        <div class="plan-bottom"><div class="transfer-components" aria-label="Transfer-time assumptions">
+          <label class="buffer-control"><span>PLATFORM WALK</span><span class="buffer-edit"><input id="platformWalkMinutes" type="number" placeholder="0" min="0" max="90" value=""><b>min</b></span></label>
+          <label class="buffer-control"><span>BOARDING CUT-OFF</span><span class="buffer-edit"><input id="boardingCutoffMinutes" type="number" placeholder="0" min="0" max="60" value=""><b>min</b></span></label>
+          <label class="buffer-control"><span>SAFETY MARGIN</span><span class="buffer-edit"><input id="personalBufferMinutes" type="number" placeholder="0" min="0" max="60" value=""><b>min</b></span></label>
+        </div><div class="plan-note"><span class="note-icon">i</span>Transfer need = walk + boarding cut-off + safety margin. These values are scenario assumptions, not live platform data.</div></div>
+      </div>
+
+      <aside class="scenario-panel" id="scenario">
+        <div class="panel-topline"><span class="panel-step">02 / SCENARIO</span><span class="scenario-spark">✳</span></div>
+        <label class="scenario-label" for="scenarioSelect">Select a disruption pattern</label>
+        <select id="scenarioSelect" class="scenario-select">
+          <option value="clear">Clear run · on time</option>
+          <option value="cascading" selected>Cascading delay · worsening</option>
+          <option value="fog">Dense fog · slow recovery</option>
+          <option value="recovery">Recovery · delay eases</option>
+        </select>
+        <p class="scenario-description" id="scenarioDescription">A short hold grows into a missed-connection risk.</p>
+        <div class="scenario-meta"><span class="meta-icon">◷</span><span>SIM CLOCK</span><strong id="simClock">18:00</strong><span class="meta-divider"></span><span class="meta-icon">↻</span><span>EVENT</span><strong id="eventCount">0 / 5</strong></div>
+        <div class="controls"><button id="playButton" class="play-button" type="button"><span aria-hidden="true">▶</span> Play simulation</button><button id="stepButton" class="step-button" type="button" aria-label="Advance one event">Step <span aria-hidden="true">→</span></button></div>
+        <button id="replayButton" class="replay-button" type="button">↺ &nbsp; Replay from start</button>
+      </aside>
+    </section>
+
+    <section class="live-board" aria-live="polite" aria-atomic="false">
+      <div class="board-heading"><div><p class="overline">THE LIVE BOARD <span class="sim-tag">SIMULATED</span></p><h2>Connection outlook</h2></div><div class="last-update"><span class="pulse-dot"></span><span id="updateLabel">Waiting for simulation</span></div></div>
+      <div class="metrics-grid">
+        <article class="metric"><span class="metric-label">FIRST TRAIN DELAY</span><strong id="delayValue">0 <small>min</small></strong><span class="metric-foot" id="delayFoot">No simulated updates yet</span></article>
+        <article class="metric"><span class="metric-label">TRANSFER SLACK</span><strong id="slackValue">20 <small>min</small></strong><span class="metric-foot">After your transfer buffer</span></article>
+        <article class="risk-card" id="riskCard"><div class="risk-copy"><span class="metric-label">CONNECTION RISK</span><strong id="riskValue">READY</strong><span id="riskMessage">Start a scenario to see the connection outlook.</span></div><div class="risk-glyph" id="riskGlyph" aria-hidden="true">◎</div></article>
+      </div>
+      <section class="alert-preview" id="alertPreview" aria-live="polite" aria-atomic="true">
+        <div class="alert-preview-icon" id="alertIcon">◎</div>
+        <div class="alert-preview-copy"><span class="panel-step">SNS ALERT POLICY · DRY RUN</span><strong id="alertTitle">Waiting for a scenario update</strong><p id="alertText">Fog Mode alerts only on meaningful risk changes or an overdue update near departure—not on every event.</p></div>
+        <div class="alert-preview-state" id="alertState">NO MESSAGE SENT</div>
+      </section>
+      <section class="decision-lab" aria-labelledby="decisionTitle">
+        <div class="decision-heading">
+          <div><span class="panel-step">DECISION LAB · WHAT-IF</span><h3 id="decisionTitle">Which connection holds?</h3><p>Compare your current departure with two synthetic later options. Their departure offsets are editable and use the same disruption update and transfer buffer.</p></div>
+          <div class="decision-recommendation" id="decisionRecommendation"><span class="recommendation-kicker">RECOMMENDED NEXT MOVE</span><strong id="recommendationTitle">Waiting for the first event</strong><p id="recommendationText">Advance the scenario to compare connection options.</p></div>
+        </div>
+        <div class="option-grid" id="optionCards">
+          <article class="option-card current-choice" id="currentOptionCard">
+            <div class="option-top"><span class="option-label">YOUR PLAN</span><span class="option-status" id="currentOptionStatus">READY</span></div>
+            <div class="option-name" id="currentOptionName">Current connection</div>
+            <div class="option-departure"><span>DEPARTURE</span><strong id="currentOptionTime">19:10</strong></div>
+            <div class="option-stats"><div><small>SLACK NOW</small><b id="currentOptionSlack">20 min</b></div><div><small>DELAY TOLERANCE</small><b id="currentOptionTolerance">20 min</b></div><div><small>EXTRA WAIT</small><b>0 min</b></div></div>
+          </article>
+          <article class="option-card" id="optionCard1">
+            <div class="option-top"><span class="option-label">ALTERNATIVE 01</span><span class="option-status" id="optionStatus1">READY</span></div>
+            <div class="option-name">Later connection · A</div>
+            <label class="option-departure"><span>EXTRA WAIT · EDITABLE</span><span class="offset-editor"><input id="altWait1" type="number" min="1" max="360" value="25" aria-label="Alternative A extra wait in minutes"><small>min</small></span></label>
+            <div class="option-calculated-time"><span>ESTIMATED DEPARTURE</span><strong id="optionTime1">19:35</strong></div>
+            <div class="option-stats"><div><small>SLACK NOW</small><b id="optionSlack1">45 min</b></div><div><small>DELAY TOLERANCE</small><b id="optionTolerance1">45 min</b></div><div><small>EXTRA WAIT</small><b id="optionWait1">+25 min</b></div></div>
+          </article>
+          <article class="option-card" id="optionCard2">
+            <div class="option-top"><span class="option-label">ALTERNATIVE 02</span><span class="option-status" id="optionStatus2">READY</span></div>
+            <div class="option-name">Later connection · B</div>
+            <label class="option-departure"><span>EXTRA WAIT · EDITABLE</span><span class="offset-editor"><input id="altWait2" type="number" min="1" max="360" value="55" aria-label="Alternative B extra wait in minutes"><small>min</small></span></label>
+            <div class="option-calculated-time"><span>ESTIMATED DEPARTURE</span><strong id="optionTime2">20:05</strong></div>
+            <div class="option-stats"><div><small>SLACK NOW</small><b id="optionSlack2">75 min</b></div><div><small>DELAY TOLERANCE</small><b id="optionTolerance2">75 min</b></div><div><small>EXTRA WAIT</small><b id="optionWait2">+55 min</b></div></div>
+          </article>
+        </div>
+        <div class="decision-foot"><span>Delay tolerance = departure − scheduled arrival − transfer buffer</span><span>Alternative times are synthetic; verify real schedules before travel.</span></div>
+      </section>
+      <div class="board-lower">
+        <div class="timeline-panel"><div class="subheading"><div><span class="panel-step">EVENT STREAM</span><h3>Journey timeline</h3></div><span class="stream-status"><i></i> LOCAL REPLAY</span></div><div class="timeline-track" id="timelineTrack"><div class="timeline-empty">Run the scenario to populate the event stream.</div></div></div>
+        <aside class="action-panel"><div class="subheading"><div><span class="panel-step">NEXT BEST ACTION</span><h3>Stay a step ahead</h3></div><span class="action-mark">↗</span></div><div class="action-content" id="actionContent"><div class="action-icon">✧</div><p>Choose a scenario to reveal an actionable fallback when the connection tightens.</p></div><div class="fallback-card" id="fallbackCard" hidden><span class="fallback-kicker">SUGGESTED FALLBACK</span><b id="fallbackTitle">Check the next service</b><p id="fallbackText"></p><button id="officialButton" type="button">Open official enquiry <span aria-hidden="true">↗</span></button></div></aside>
+      </div>
+    </section>
+
+    <section class="architecture" id="architecture"><div class="architecture-heading"><div><p class="overline">BUILT FOR A CLOUD-NATIVE NEXT STEP</p><h2>Events in. <em>Decisions out.</em></h2></div><p>This page runs a local simulation. These are the planned AWS building blocks—not connected services yet.</p></div>
+      <div class="aws-flow"><div class="aws-node source-node"><span class="aws-symbol">◌</span><b>Scenario clock</b><small>EventBridge Scheduler</small></div><span class="flow-arrow">→</span><div class="aws-node"><span class="aws-symbol">λ</span><b>Event simulator</b><small>Lambda</small></div><span class="flow-arrow">→</span><div class="aws-node"><span class="aws-symbol">◎</span><b>Event bus</b><small>EventBridge</small></div><span class="flow-arrow">→</span><div class="aws-node"><span class="aws-symbol">▤</span><b>Trip state</b><small>DynamoDB</small></div><span class="flow-arrow">→</span><div class="aws-node output-node"><span class="aws-symbol">↗</span><b>Risk alerts</b><small>Step Functions · SNS</small></div></div>
+      <div class="support-services"><span>API Gateway · REST + WebSocket</span><span>Amazon S3 · scenario library</span><span>Amazon CloudWatch · logs + alarms</span><span>Amazon SQS · dead-letter queue</span><span>Amazon Cognito · optional sign-in</span></div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>FOG MODE <i>·</i> A journey-risk simulation concept</span><span>All journey events shown here are synthetic—not live rail data.</span></footer>
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Fog Mode synthetic scenario API (Milestone 1)
+
+Globals:
+  Function:
+    Runtime: nodejs22.x
+    Timeout: 10
+    MemorySize: 256
+
+Resources:
+  FogModeApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: Prod
+      Cors:
+        AllowOrigin: "'*'"
+        AllowHeaders: "'Content-Type,X-Api-Key'"
+        AllowMethods: "'GET,POST,OPTIONS'"
+      Auth:
+        ApiKeyRequired: true
+        UsagePlan:
+          CreateUsagePlan: PER_API
+          Description: Fog Mode demo API key with low-rate test limits
+          Throttle:
+            RateLimit: 1
+            BurstLimit: 2
+          Quota:
+            Limit: 50
+            Period: DAY
+
+  SimulationFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: src/app.lambdaHandler
+      Environment:
+        Variables:
+          SIMULATION_TABLE: !Ref SimulationSnapshots
+          ALERT_TOPIC_ARN: !Ref ConnectionAlertsTopic
+          ENABLE_SNS_PUBLISH: 'false'
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SimulationSnapshots
+        - Statement:
+            - Effect: Allow
+              Action: sns:Publish
+              Resource: !Ref ConnectionAlertsTopic
+      Events:
+        Health:
+          Type: Api
+          Properties:
+            RestApiId: !Ref FogModeApi
+            Path: /health
+            Method: get
+        Scenarios:
+          Type: Api
+          Properties:
+            RestApiId: !Ref FogModeApi
+            Path: /scenarios
+            Method: get
+        SimulationStep:
+          Type: Api
+          Properties:
+            RestApiId: !Ref FogModeApi
+            Path: /simulate/step
+            Method: post
+
+  ConnectionAlertsTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      DisplayName: Fog Mode Connection Alerts
+
+  SimulationSnapshots:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: simulationId
+          AttributeType: S
+        - AttributeName: eventKey
+          AttributeType: S
+      KeySchema:
+        - AttributeName: simulationId
+          KeyType: HASH
+        - AttributeName: eventKey
+          KeyType: RANGE
+      TimeToLiveSpecification:
+        AttributeName: expiresAt
+        Enabled: true
+
+Outputs:
+  SimulationApiUrl:
+    Description: Fog Mode simulation API base URL
+    Value: !Sub "https://${FogModeApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/Prod"
+  SimulationTableName:
+    Description: DynamoDB table for event snapshots and alert dedupe (7-day TTL)
+    Value: !Ref SimulationSnapshots
+  ConnectionAlertsTopicArn:
+    Description: SNS topic for risk and stale-update notifications; subscribe/confirm an email after deployment
+    Value: !Ref ConnectionAlertsTopic

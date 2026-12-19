@@ -1,0 +1,227 @@
+[
+  {
+    "id": "clear",
+    "name": "Clear run · on time",
+    "description": "A steady journey with small, recoverable schedule variation.",
+    "action": "The synthetic delay stays below the transfer buffer. Recheck at the interchange before changing platforms.",
+    "actionTitle": "Keep your planned connection",
+    "events": [
+      {
+        "minute": 0,
+        "delayMinutes": 0,
+        "station": "Synthetic origin checkpoint",
+        "note": "Journey begins on schedule.",
+        "reportedAgeMinutes": 0
+      },
+      {
+        "minute": 8,
+        "delayMinutes": 1,
+        "station": "Synthetic en-route checkpoint 02",
+        "note": "A brief operational hold; no meaningful impact yet.",
+        "reportedAgeMinutes": 0
+      },
+      {
+        "minute": 16,
+        "delayMinutes": 2,
+        "station": "Synthetic en-route checkpoint 03",
+        "note": "Delay remains within the normal variation band.",
+        "reportedAgeMinutes": 0
+      },
+      {
+        "minute": 24,
+        "delayMinutes": 1,
+        "station": "Synthetic en-route checkpoint 04",
+        "note": "Running time recovered after the hold.",
+        "reportedAgeMinutes": 0
+      },
+      {
+        "minute": 32,
+        "delayMinutes": 0,
+        "station": "Synthetic interchange checkpoint",
+        "note": "Arrives with the transfer window intact.",
+        "reportedAgeMinutes": 0
+      }
+    ],
+    "expectedUpdateIntervalMinutes": 8
+  },
+  {
+    "id": "cascading",
+    "name": "Cascading delay · worsening",
+    "description": "A short hold grows into a missed-connection risk.",
+    "action": "Scenario fallback: compare the next departure from the interchange and confirm platform/boarding cut-off with official railway information.",
+    "actionTitle": "Check the next service now",
+    "events": [
+      {
+        "minute": 0,
+        "delayMinutes": 0,
+        "station": "Synthetic origin checkpoint",
+        "note": "Journey begins on schedule.",
+        "reportedAgeMinutes": 0
+      },
+      {
+        "minute": 7,
+        "delayMinutes": 5,
+        "station": "Synthetic en-route checkpoint 02",
+        "note": "A platform conflict adds the first delay.",
+        "reportedAgeMinutes": 0
+      },
+      {
+        "minute": 15,
+        "delayMinutes": 12,
+        "station": "Synthetic en-route checkpoint 03",
+        "note": "The hold carries forward; the recovery margin narrows.",
+        "reportedAgeMinutes": 0
+      },
+      {
+        "minute": 24,
+        "delayMinutes": 21,
+        "station": "Synthetic en-route checkpoint 04",
+        "note": "Projected arrival now consumes the transfer buffer.",
+        "reportedAgeMinutes": 0
+      },
+      {
+        "minute": 33,
+        "delayMinutes": 29,
+        "station": "Synthetic interchange checkpoint",
+        "note": "Connection is projected to be missed in this scenario.",
+        "reportedAgeMinutes": 0
+      }
+    ],
+    "expectedUpdateIntervalMinutes": 8
+  },
+  {
+    "id": "fog",
+    "name": "Dense fog · slow recovery",
+    "description": "Low visibility creates cumulative running-time loss before recovery starts.",
+    "action": "Save the next-service option and verify live platform information through an authorized official channel before changing plans.",
+    "actionTitle": "Prepare a fallback, don’t rush",
+    "events": [
+      {
+        "minute": 0,
+        "delayMinutes": 0,
+        "station": "Synthetic origin checkpoint",
+        "note": "Journey begins; fog scenario is active.",
+        "reportedAgeMinutes": 0
+      },
+      {
+        "minute": 9,
+        "delayMinutes": 8,
+        "station": "Synthetic en-route checkpoint 02",
+        "note": "Speed restrictions add a gradual delay.",
+        "reportedAgeMinutes": 1
+      },
+      {
+        "minute": 18,
+        "delayMinutes": 17,
+        "station": "Synthetic en-route checkpoint 03",
+        "note": "The projected transfer buffer is nearly used.",
+        "reportedAgeMinutes": 3
+      },
+      {
+        "minute": 27,
+        "delayMinutes": 23,
+        "station": "Synthetic en-route checkpoint 04",
+        "note": "Connection has moved into the at-risk band.",
+        "reportedAgeMinutes": 16
+      },
+      {
+        "minute": 36,
+        "delayMinutes": 25,
+        "station": "Synthetic interchange checkpoint",
+        "note": "Slow recovery begins, but the connection remains tight.",
+        "reportedAgeMinutes": 22
+      }
+    ],
+    "expectedUpdateIntervalMinutes": 8
+  },
+  {
+    "id": "recovery",
+    "name": "Recovery · delay eases",
+    "description": "A late start improves as the service recovers time en route.",
+    "action": "This scenario improves, but do not assume a recovery trend is guaranteed. Reassess at the next update.",
+    "actionTitle": "Keep monitoring the recovery",
+    "events": [
+      {
+        "minute": 0,
+        "delayMinutes": 16,
+        "station": "Synthetic origin checkpoint",
+        "note": "The scenario starts with an inherited delay.",
+        "reportedAgeMinutes": 0
+      },
+      {
+        "minute": 8,
+        "delayMinutes": 14,
+        "station": "Synthetic en-route checkpoint 02",
+        "note": "Running time begins to recover.",
+        "reportedAgeMinutes": 0
+      },
+      {
+        "minute": 16,
+        "delayMinutes": 10,
+        "station": "Synthetic en-route checkpoint 03",
+        "note": "The connection buffer is rebuilding.",
+        "reportedAgeMinutes": 0
+      },
+      {
+        "minute": 24,
+        "delayMinutes": 6,
+        "station": "Synthetic en-route checkpoint 04",
+        "note": "Risk reduces, but the transfer remains worth monitoring.",
+        "reportedAgeMinutes": 0
+      },
+      {
+        "minute": 32,
+        "delayMinutes": 3,
+        "station": "Synthetic interchange checkpoint",
+        "note": "The service reaches the interchange with usable slack.",
+        "reportedAgeMinutes": 0
+      }
+    ],
+    "expectedUpdateIntervalMinutes": 8
+  },
+  {
+    "id": "patchy",
+    "name": "Patchy updates · silent gap",
+    "description": "The status feed goes quiet near the transfer window, then resumes with a riskier update.",
+    "action": "The feed has been quiet too long. Check an authorized official source; don’t treat missing updates as proof the train is on time.",
+    "actionTitle": "Verify before you move",
+    "expectedUpdateIntervalMinutes": 8,
+    "events": [
+      {
+        "minute": 0,
+        "delayMinutes": 0,
+        "station": "Synthetic origin checkpoint",
+        "note": "Journey begins; status feed is current.",
+        "reportedAgeMinutes": 0
+      },
+      {
+        "minute": 8,
+        "delayMinutes": 6,
+        "station": "Synthetic en-route checkpoint 02",
+        "note": "A small delay arrives in the expected update window.",
+        "reportedAgeMinutes": 1
+      },
+      {
+        "minute": 20,
+        "delayMinutes": 17,
+        "station": "Synthetic en-route checkpoint 03",
+        "note": "The feed resumed after a quiet gap; the connection is now tight.",
+        "reportedAgeMinutes": 15
+      },
+      {
+        "minute": 29,
+        "delayMinutes": 22,
+        "station": "Synthetic en-route checkpoint 04",
+        "note": "A second update is overdue; confidence in the projection is limited.",
+        "reportedAgeMinutes": 18
+      },
+      {
+        "minute": 38,
+        "delayMinutes": 27,
+        "station": "Synthetic interchange checkpoint",
+        "note": "A fresh update confirms the delay; reassess the connection.",
+        "reportedAgeMinutes": 0
+      }
+    ]
+  }
+]
