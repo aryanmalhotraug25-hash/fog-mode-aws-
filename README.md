@@ -1,7 +1,5 @@
 # Fog Mode — Railway Connection Risk Simulator
 
-**Live demo:** [https://fog-mode-aws.vercel.app/](https://fog-mode-aws.vercel.app/)
-
 Fog Mode is a browser-based simulator for exploring how synthetic train delays and stale status updates can affect a rail connection. It is a project demo, **not a live railway tracker**: it does not fetch actual train times, platforms, delays, or railway status.
 
 ## Run locally on Windows
